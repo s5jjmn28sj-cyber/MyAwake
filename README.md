@@ -4,7 +4,7 @@
 
 [한국어 설명은 아래에 있습니다 ↓](#한국어)
 
-[![The MyAwake eye is open in the menu bar. Below it, the menu shows a large switch, buttons for 1 to 8 hours and for an app, what the screen does, when to turn off by itself, and the matching Terminal commands](media/myawake-en.png)](https://myawake.pages.dev/github)
+[![The MyAwake eye is open in the menu bar. Below it, the menu shows a large switch, buttons for 1 to 8 hours, an app and schedules, what the screen does, when to turn off by itself, and the matching Terminal commands](media/myawake-en.png)](https://myawake.pages.dev/github)
 
 [Try the menu on the website](https://myawake.pages.dev/github). It does nothing to your Mac there.
 
@@ -17,12 +17,34 @@ macOS 26 or later · Apple silicon Macs only · Notarized by Apple
 Downloads, exports, backups, remote sessions and long AI jobs stop when your Mac falls asleep. Click the eye in the menu bar, and it stays awake until you say otherwise.
 
 - **For as long as you like**: no limit, 1 to 8 hours, until a time you pick, or until an app you choose quits.
+- **At a time you set**: on macOS 27, it can turn on by itself, once or every week. If your Mac is asleep, it wakes up first.
 - **The screen is up to you**: let it turn off while your Mac works, or keep it on. When you close the lid, it locks, unless you choose No Lock.
 - **It turns itself off if you forget**: at the time you set, when the battery falls to 15% (pick from 5 to 50%), when Low Power Mode comes on, or when the battery reaches 45°C.
 
 **Don’t put your Mac in a bag while MyAwake is on.** It keeps running and gets hot, even with the screen off.
 
 Every feature is free, and there’s nothing to buy in the app.
+
+## Schedule
+
+![The Schedule window with three schedules: 07:00 on weekdays for 2 hours, 13:00 on Monday, Wednesday and Friday until 18:00, and 22:00 on weekends, which is switched off](media/schedule-en.png)
+
+Click **Schedule** in the menu, then pick a time, a date or days of the week, and when it turns off. If your Mac is asleep at that time, it wakes up first. MyAwake turns off when you said, and with the lid closed your Mac goes back to sleep. You can set up to 7.
+
+- **Needs macOS 27**: tested on one Mac so far, a 14-inch MacBook Pro (M5, Mac17,2), macOS 27.3.1. We don’t know yet whether other Macs wake up. On macOS 26, everything else works.
+- **Only while MyAwake is open**: it can’t start a Mac that’s shut down. After a restart, open MyAwake again, or keep Open at login on.
+- **Don’t leave it in a bag at that time**: it turns on even with the lid closed and no charger, and gets hot.
+
+You can set one from Terminal too, while MyAwake is open:
+
+```sh
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule 07:00
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule 07:00 weekdays 4h
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule off 1
+```
+
+In order: once, the next time it’s 07:00, for 2 hours · every weekday, for 4 hours · show the schedules · turn the first one off. If it can’t read what you typed, it shows everything you can write.
 
 ## One button, one command
 
@@ -122,7 +144,7 @@ Apple, Mac, MacBook Pro, Mac mini, Mac Studio, iMac and macOS are trademarks of 
 
 **맥이 잠들지 않고 계속 일하게. 맥북은 덮개를 닫아도. 애플 실리콘 맥(M1 이후)용 무료 베타입니다.**
 
-[![메뉴바에 MyAwake의 눈이 떠 있고, 그 아래 메뉴 창에 큰 스위치 · 1시간부터 8시간까지의 단추 · 앱을 고르는 단추 · 화면 설정 · 스스로 끄는 조건 · 같은 일을 하는 터미널 명령이 보이는 모습](media/myawake-ko.png)](https://myawake.pages.dev/github)
+[![메뉴바에 MyAwake의 눈이 떠 있고, 그 아래 메뉴 창에 큰 스위치 · 1시간부터 8시간까지의 단추 · 앱을 고르는 단추 · 예약 단추 · 화면 설정 · 스스로 끄는 조건 · 같은 일을 하는 터미널 명령이 보이는 모습](media/myawake-ko.png)](https://myawake.pages.dev/github)
 
 [홈페이지에서 메뉴 눌러 보기](https://myawake.pages.dev/github). 거기서는 맥에 아무 일도 하지 않습니다.
 
@@ -135,12 +157,34 @@ macOS 26 이상 · 애플 실리콘 맥 전용 · 애플 공증 완료
 내려받기 · 영상 내보내기 · 백업 · 원격 접속 · AI에게 맡긴 긴 작업은 맥이 잠들면 멈춥니다. 메뉴바의 눈을 눌러 켜 두면 끌 때까지 맥이 깨어 있습니다.
 
 - **켤 시간은 마음대로**: 계속, 1시간부터 8시간까지, 정한 시각까지, 또는 고른 앱이 종료될 때까지.
+- **정한 시각에 저절로**: macOS 27에서는 한 번만, 또는 요일마다 저절로 켜지게 할 수 있습니다. 맥이 잠들어 있으면 깨워서 켭니다.
 - **화면은 따로 고릅니다**: 맥은 일하고 화면만 꺼지게 하거나, 화면도 켜 둘 수 있습니다. 덮개를 닫으면 화면이 잠기고, 「잠금 없음」을 고르면 잠기지 않습니다.
 - **깜빡해도 스스로 꺼집니다**: 정한 시각이 되거나, 배터리가 15%까지 줄거나(5에서 50% 사이로 고릅니다), 저전력 모드로 바뀌거나, 배터리가 45°C가 되면 꺼집니다.
 
 **켠 채 가방에 넣지 마세요.** 화면이 꺼져 있어도 맥은 계속 일하며 뜨거워집니다.
 
 모든 기능이 무료이고, 앱 안에 살 것도 없습니다.
+
+### 예약 켜기
+
+![예약 창에 예약 셋이 걸린 모습: 평일 07:00에 2시간, 월 · 수 · 금 13:00에 18:00까지, 그리고 꺼 둔 주말 22:00](media/schedule-ko.png)
+
+메뉴 창의 **예약**을 누르고 켤 시각, 날짜나 요일, 끄는 때를 고르세요. 그 시각에 맥이 잠들어 있으면 깨워서 켭니다. 정한 때가 되면 꺼지고, 덮개가 닫혀 있으면 맥도 다시 잠듭니다. 7개까지 걸 수 있습니다.
+
+- **macOS 27이 필요합니다**: 지금까지 확인한 맥은 MacBook Pro 14형 (M5, Mac17,2) · macOS 27.3.1 한 대입니다. 다른 맥도 깨어나는지는 아직 모릅니다. macOS 26에서는 예약만 빼고 모두 됩니다.
+- **MyAwake가 실행 중일 때만**: 전원이 꺼진 맥은 켜지 못합니다. 맥을 다시 시동한 뒤에는 MyAwake를 열어 두거나 「로그인하면 자동 실행」을 켜 두세요.
+- **예약 시각에 가방에 넣어 두지 마세요**: 덮개가 닫혀 있어도, 충전기가 없어도 켜지고, 가방 속에서는 뜨거워집니다.
+
+MyAwake가 실행 중이면 터미널에서도 걸 수 있습니다.
+
+```sh
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule 07:00
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule 07:00 weekdays 4h
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule
+/Applications/MyAwake.app/Contents/MacOS/MyAwake schedule off 1
+```
+
+차례대로: 다음 07:00에 한 번 2시간 · 평일마다 4시간 · 걸어 둔 예약 보기 · 첫째 예약 끄기입니다. 잘못 쓰면 쓸 수 있는 말을 모두 보여 줍니다.
 
 ### 단추 하나가 명령 한 줄
 
